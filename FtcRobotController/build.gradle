@@ -25,6 +25,8 @@ android {
         targetCompatibility JavaVersion.VERSION_1_8
     }
     namespace = 'com.qualcomm.ftcrobotcontroller'
+
+    //compileSdk = 37
 }
 
 apply from: '../build.dependencies.gradle'

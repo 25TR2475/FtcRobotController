@@ -1,16 +1,12 @@
 package org.firstinspires.ftc.teamcode.Mechanisms;
 
-import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
-import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
-import org.firstinspires.ftc.ftccommon.external.OnCreateEventLoop;
-
 @TeleOp
-public class MotorTest extends OpMode{
+public class MotorControl extends OpMode{
 
     private DcMotorEx LFmotor;
     private DcMotorEx LBmotor;
@@ -41,16 +37,16 @@ public class MotorTest extends OpMode{
 
     public void Motor(double speedY, double speedX, double rotation, boolean boost){
         speedY = -speedY;
-        double LF = ((speedY + speedX) / 2);
-        double LB = ((speedY - speedX) / 2);
-        double RF = -(speedY - speedX) / 2;
-        double RB = -(speedY + speedX) / 2;
+        double LF = -(speedY + speedX) / 2;
+        double LB = (speedY - speedX) / 2;
+        double RF = (speedY - speedX) / 2;
+        double RB = (speedY + speedX) / 2;
 
         if(rotation != 0){
-            LF = (LF + rotation) / 2;
+            LF = (LF - rotation) / 2;
             LB = (LB + rotation) / 2;
-            RF = (RF + rotation) / 2;
-            RB = (RB + rotation) / 2;
+            RF = (RF - rotation) / 2;
+            RB = (RB - rotation) / 2;
         }
 
         if(boost){

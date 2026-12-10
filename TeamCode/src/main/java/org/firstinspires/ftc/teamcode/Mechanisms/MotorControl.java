@@ -2,6 +2,7 @@ package org.firstinspires.ftc.teamcode.Mechanisms;
 
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
+import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
@@ -12,6 +13,8 @@ public class MotorControl extends OpMode{
     private DcMotorEx LBmotor;
     private DcMotorEx RFmotor;
     private DcMotorEx RBmotor;
+
+    private DcMotorEx IntakeMotor;
 
     @Override
     public void init(){
@@ -28,11 +31,17 @@ public class MotorControl extends OpMode{
         RFmotor.setMode(DcMotorEx.RunMode.RUN_USING_ENCODER);
         RBmotor = hwMap.get(DcMotorEx.class, "rightBack");
         RBmotor.setMode(DcMotorEx.RunMode.RUN_USING_ENCODER);
+        IntakeMotor = hwMap.get(DcMotorEx.class, "IntakeMotor");
+        IntakeMotor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
     }
 
     @Override
     public void loop(){
 
+    }
+
+    public void Intake(double speed){
+        IntakeMotor.setPower(speed);
     }
 
     public void Motor(double speedY, double speedX, double rotation, boolean boost){

@@ -19,6 +19,9 @@ apply from: '../build.dependencies.gradle'
 android {
     namespace = 'org.firstinspires.ftc.teamcode'
 
+//    compileSdk = 37
+
+
     packagingOptions {
         jniLibs.useLegacyPackaging true
     }

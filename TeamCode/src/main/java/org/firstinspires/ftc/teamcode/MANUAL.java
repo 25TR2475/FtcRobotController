@@ -22,12 +22,14 @@ import java.time.chrono.ChronoLocalDateTime;
 public class MANUAL extends OpMode {
 
     MotorControl bench = new MotorControl();
+    boolean alternator = true;
 
     @Override
     public void init(){
 
         // drive controls
         bench.init2(hardwareMap);
+        bench.Intake(1);
     }
 
     @Override
@@ -38,7 +40,17 @@ public class MANUAL extends OpMode {
         else{
             bench.Motor(0,0, 0, false);
         }
-
+        if (gamepad1.squareWasPressed()){
+            if(alternator){
+                bench.Intake(-1);
+                alternator = !alternator;
+            }
+            else{
+                bench.Intake(0);
+                alternator = !alternator;
+            }
+        }
+        telemetry.addData("Alternator", alternator);
     }
 
 }

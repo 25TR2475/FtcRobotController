@@ -58,7 +58,6 @@ public class UtilityTestGamepad extends OpMode {
         telemetry.addData("Right Joystick",  "(% 1.2f, %1.2f)", gamepad.right_stick_x, gamepad.right_stick_y);
         telemetry.addData("Right Trigger", "% 1.2f", gamepad.right_trigger);
 
-        //hi
         switch(gamepad.type()){
             case SONY_PS4:
             case SONY_PS4_SUPPORTED_BY_KERNEL:
